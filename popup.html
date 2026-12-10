@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>搞懂一切 · 设置</title>
+    <link rel="icon" type="image/png" href="icons/icon32.png" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      body {
+        width: 400px;
+        min-width: 380px;
+        padding: 14px;
+      }
+
+      .container {
+        width: 100%;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      }
+
+      .header {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .title-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        flex-shrink: 0;
+      }
+
+      .title-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.25;
+      }
+
+      .version-badge {
+        display: none;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .subtitle {
+        margin: 5px 0 0;
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      .open-tab-btn {
+        appearance: none;
+        flex-shrink: 0;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 7px;
+        padding: 4px 9px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .open-tab-btn:hover {
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
+      }
+
+      .section-card {
+        margin-bottom: 12px;
+      }
+
+      .section-heading {
+        display: none;
+        margin: 0 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 14px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+
+      .section-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+      }
+
+      .presets-wrap {
+        margin-bottom: 14px;
+      }
+
+      .preset-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .preset-btn {
+        appearance: none;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .preset-btn:hover {
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
+      }
+
+      .preset-btn.active {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      .section-card > .field:last-child {
+        margin-bottom: 0;
+      }
+
+      .field-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 5px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 5px;
+      }
+
+      .field-header .field-label {
+        margin-bottom: 0;
+      }
+
+      .input,
+      .textarea {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 13px;
+        font-family: inherit;
+        color: #0f172a;
+        background: #ffffff;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .input:focus,
+      .textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+
+      .textarea {
+        resize: vertical;
+        min-height: 86px;
+        line-height: 1.55;
+      }
+
+      .input-row {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .input-row .input {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .btn-inline {
+        appearance: none;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 12px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn-inline:hover {
+        background: #f1f5f9;
+        border-color: #94a3b8;
+      }
+
+      .btn-link {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: #2563eb;
+        font-size: 12px;
+        padding: 2px 4px;
+        cursor: pointer;
+      }
+
+      .btn-link:hover {
+        text-decoration: underline;
+      }
+
+      .hint {
+        margin: 4px 0 0;
+        font-size: 11px;
+        color: #64748b;
+      }
+
+      .hint.is-success {
+        color: #15803d;
+      }
+
+      .hint.is-error {
+        color: #b91c1c;
+      }
+
+      .model-select {
+        display: none;
+        margin-bottom: 6px;
+        background: #f8fafc;
+        cursor: pointer;
+      }
+
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 12.5px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .radio-option:hover {
+        background: #f8fafc;
+        border-color: #94a3b8;
+      }
+
+      .radio-option.is-checked,
+      .radio-option:has(input:checked) {
+        background: #eff6ff;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.12);
+      }
+
+      .radio-option input[type="radio"] {
+        margin: 0;
+        accent-color: #2563eb;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .btn {
+        flex: 1;
+        appearance: none;
+        border-radius: 8px;
+        padding: 9px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: #2563eb;
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: #1d4ed8;
+      }
+
+      .btn-secondary {
+        background: #ffffff;
+        color: #1e293b;
+        border-color: #cbd5e1;
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: #f8fafc;
+        border-color: #94a3b8;
+      }
+
+      .status-box {
+        display: none;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+        border: 1px solid transparent;
+      }
+
+      .status-box.visible {
+        display: block;
+      }
+
+      .status-box.info {
+        background: #eff6ff;
+        color: #1e40af;
+        border-color: #bfdbfe;
+      }
+
+      .status-box.success {
+        background: #f0fdf4;
+        color: #166534;
+        border-color: #bbf7d0;
+      }
+
+      .status-box.error {
+        background: #fef2f2;
+        color: #b91c1c;
+        border-color: #fecaca;
+      }
+
+      /* 极简掌机点阵风宠物卡片 */
+      .pet-den {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #0f172a;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      }
+
+      .pet-den.is-hidden {
+        display: none;
+      }
+
+      .pet-avatar-btn {
+        appearance: none;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        padding: 0;
+        border-radius: 10px;
+        background-color: #f4f4f5;
+        background-image: radial-gradient(#d4d4d8 0.75px, transparent 0.75px);
+        background-size: 6px 6px;
+        border: 1px solid #e4e4e7;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .pet-avatar-btn:hover {
+        border-color: #a1a1aa;
+        background-color: #fafafa;
+      }
+
+      .pet-avatar-btn:active {
+        transform: scale(0.98);
+      }
+
+      .pet-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .pet-view-hidden {
+        display: none;
+      }
+
+      .pet-adopt-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.3;
+        margin-bottom: 2px;
+      }
+
+      .pet-adopt-desc {
+        font-size: 11px;
+        color: #64748b;
+        margin-bottom: 7px;
+      }
+
+      .pet-species-row {
+        margin-bottom: 8px;
+      }
+
+      .pet-adopt-row {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .pet-name-input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #d4d4d8;
+        border-radius: 7px;
+        padding: 5px 8px;
+        font-size: 12px;
+        font-family: inherit;
+        color: #0f172a;
+        background: #fafafa;
+      }
+
+      .pet-name-input:focus {
+        outline: none;
+        border-color: #18181b;
+        background: #ffffff;
+      }
+
+      .pet-adopt-btn {
+        appearance: none;
+        border: none;
+        border-radius: 7px;
+        padding: 5px 12px;
+        background: #18181b;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease;
+      }
+
+      .pet-adopt-btn:hover {
+        background: #27272a;
+      }
+
+      .pet-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .pet-title-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .pet-name-label {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #0f172a;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .pet-stage-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #f4f4f5;
+        border: 1px solid #e4e4e7;
+        color: #52525b;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 10.5px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .pet-meta {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        color: #64748b;
+        white-space: nowrap;
+      }
+
+      .pet-progress-track {
+        width: 100%;
+        height: 3px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        overflow: hidden;
+        margin-bottom: 5px;
+      }
+
+      .pet-progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: #18181b;
+        transition: width 0.25s ease;
+      }
+
+      .pet-progress-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+
+      .pet-tone-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pet-tone-label {
+        font-size: 11px;
+        color: #71717a;
+        white-space: nowrap;
+      }
+
+      .pet-segmented {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px;
+        border-radius: 7px;
+        background: #f4f4f5;
+        border: 1px solid #e4e4e7;
+        gap: 2px;
+      }
+
+      .pet-seg-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: #71717a;
+        border-radius: 5px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .pet-seg-btn:hover {
+        color: #18181b;
+      }
+
+      .pet-seg-btn.active {
+        background: #ffffff;
+        color: #0f172a;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      .pet-mode-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      /* 独立标签页（宽屏网页）专属排版 */
+      @media (min-width: 640px) {
+        body {
+          width: auto;
+          min-width: 0;
+          padding: 36px 24px 56px;
+          background: radial-gradient(circle at top center, #e2e8f0 0%, #f1f5f9 45%, #f8fafc 100%);
+        }
+
+        .container {
+          max-width: 680px;
+          background: transparent;
+          border: none;
+          box-shadow: none;
+          padding: 0;
+        }
+
+        .header {
+          margin-bottom: 20px;
+          padding: 0 2px 16px;
+          border-bottom: 1px solid #e2e8f0;
+        }
+
+        .title-icon {
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+        }
+
+        .title {
+          font-size: 20px;
+        }
+
+        .version-badge {
+          display: inline-block;
+        }
+
+        .subtitle {
+          font-size: 13px;
+          margin-top: 6px;
+        }
+
+        .open-tab-btn {
+          display: none;
+        }
+
+        .section-card {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 14px;
+          padding: 20px 22px;
+          margin-bottom: 16px;
+          box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .section-heading {
+          display: block;
+        }
+
+        .radio-group {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .pet-den {
+          padding: 16px 20px;
+          gap: 16px;
+          margin-bottom: 16px;
+          border-radius: 14px;
+        }
+
+        .pet-avatar-btn {
+          width: 64px;
+          height: 64px;
+        }
+
+        .textarea {
+          min-height: 120px;
+        }
+
+        .actions {
+          margin-top: 18px;
+          justify-content: flex-end;
+        }
+
+        .btn {
+          flex: 0 0 auto;
+          min-width: 140px;
+          padding: 10px 20px;
+        }
+
+        .status-box {
+          margin-top: 16px;
+          padding: 12px 14px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="header-top">
+          <div class="title-row">
+            <img class="title-icon" src="icons/icon128.png" alt="搞懂一切图标" />
+            <div class="title-meta">
+              <h1 class="title">搞懂一切 · 设置</h1>
+              <span class="version-badge">v2.1.0</span>
+            </div>
+          </div>
+          <button id="open-tab-btn" class="open-tab-btn" type="button" title="在新标签页中打开完整设置">独立页 ↗</button>
+        </div>
+        <p class="subtitle">支持任意 OpenAI 兼容接口（OpenAI、DeepSeek、硅基流动、Ollama、Magpie 等）</p>
+      </header>
+
+      <section id="pet-den-card" class="pet-den" aria-label="陪读像素伙伴">
+        <button id="pet-avatar-btn" class="pet-avatar-btn" type="button" title="点击互动">
+          <div id="pet-avatar-wrap"></div>
+        </button>
+        <div class="pet-info">
+          <div id="pet-adopt-view">
+            <div class="pet-adopt-title">领养一只陪读像素伙伴</div>
+            <div class="pet-adopt-desc">平时隐身零干扰，划词时探头陪读 · 每 1,000 词成长一次</div>
+            <div class="pet-species-row">
+              <div id="pet-species-list" class="pet-segmented" role="group" aria-label="选择宠物品种"></div>
+            </div>
+            <div class="pet-adopt-row">
+              <input id="pet-name-input" class="pet-name-input" type="text" maxlength="12" value="墨丸" placeholder="给它起个名字" />
+              <button id="adopt-pet-btn" class="pet-adopt-btn" type="button">领养</button>
+            </div>
+          </div>
+          <div id="pet-grown-view" class="pet-view-hidden">
+            <div class="pet-top-row">
+              <div class="pet-title-group">
+                <span id="pet-name-label" class="pet-name-label">墨丸</span>
+                <span id="pet-stage-badge" class="pet-stage-badge">幼年期</span>
+              </div>
+              <span id="pet-meta-text" class="pet-meta">陪伴第 1 天 · 今日 0</span>
+            </div>
+            <div class="pet-progress-track">
+              <div id="pet-progress-fill" class="pet-progress-fill"></div>
+            </div>
+            <div id="pet-progress-label" class="pet-progress-label">0 / 1,000 词 · 距少年期还差 1,000 词</div>
+            <div class="pet-tone-row">
+              <span class="pet-tone-label">口吻</span>
+              <div id="pet-personality-list" class="pet-segmented"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <form id="settings-form" novalidate>
+        <section class="section-card" aria-label="接口与模型配置">
+          <h2 class="section-heading">接口与模型配置</h2>
+
+          <div class="presets-wrap" aria-label="快速预设">
+            <span class="section-label">快速预设（仅填充地址与模型，保留已填 API Key）</span>
+            <div id="preset-list" class="preset-list"></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="base-url">Base URL</label>
+            <input
+              id="base-url"
+              class="input"
+              type="url"
+              placeholder="https://api.openai.com/v1"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="hint">示例：https://api.openai.com/v1、https://api.deepseek.com/v1 或 http://localhost:11434/v1</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="api-key">API Key</label>
+            <div class="input-row">
+              <input
+                id="api-key"
+                class="input"
+                type="password"
+                placeholder="sk-..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="toggle-api-key" class="btn-inline" type="button" aria-pressed="false">显示</button>
+            </div>
+            <p class="hint">远程接口必填；使用本地 Ollama / Magpie（localhost / 127.0.0.1）时可留空</p>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="model">Model（模型名称）</label>
+              <button id="refresh-models-btn" class="btn-link" type="button">刷新模型</button>
+            </div>
+            <select id="model-select" class="input model-select" aria-label="从接口返回的模型中选择"></select>
+            <input
+              id="model"
+              class="input"
+              type="text"
+              list="model-datalist"
+              placeholder="gpt-4o-mini（可直接输入或从上方选择）"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <datalist id="model-datalist"></datalist>
+            <p id="models-hint" class="hint">将根据 Base URL 自动拉取可用模型，也可直接手动输入</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="timeout-sec">超时时间（秒）</label>
+            <input
+              id="timeout-sec"
+              class="input"
+              type="number"
+              min="5"
+              max="120"
+              step="1"
+              value="30"
+            />
+            <p class="hint">流式空闲超时时间，范围 5 - 120 秒，默认 30 秒</p>
+          </div>
+        </section>
+
+        <section class="section-card" aria-label="划词体验与提示词">
+          <h2 class="section-heading">划词体验与提示词</h2>
+
+          <div class="field">
+            <span class="field-label">划词触发方式</span>
+            <div class="radio-group" role="radiogroup" aria-label="划词触发方式">
+              <label class="radio-option is-checked">
+                <input type="radio" name="trigger-mode" value="direct" checked />
+                <span>划词后直接弹窗翻译（默认）</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="trigger-mode" value="button" />
+                <span>先显示「搞懂它」按钮，点击再翻译</span>
+              </label>
+            </div>
+            <p class="hint">保存后立即对已打开的网页生效，无需刷新</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label">陪读宠物显示方式</span>
+            <div class="pet-mode-group" role="radiogroup" aria-label="陪读宠物显示方式">
+              <label class="radio-option is-checked">
+                <input type="radio" name="pet-mode" value="peek" checked />
+                <span>仅划词时在卡片顶部探头（默认 · 阅读零干扰）</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="pet-mode" value="corner" />
+                <span>网页右下角安静陪读（静态不晃动）</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="pet-mode" value="off" />
+                <span>关闭宠物（纯工具极简模式）</span>
+              </label>
+            </div>
+            <p class="hint">领养后默认阅读时零干扰，划词时宠物探头陪读；关闭后仅作纯翻译工具</p>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="system-prompt">自定义系统提示词</label>
+              <button id="reset-prompt-btn" class="btn-link" type="button">恢复默认</button>
+            </div>
+            <textarea id="system-prompt" class="textarea" rows="4"></textarea>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button id="test-btn" class="btn btn-secondary" type="button">测试连接</button>
+          <button id="save-btn" class="btn btn-primary" type="submit">保存设置</button>
+        </div>
+      </form>
+
+      <div id="status-box" class="status-box" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
