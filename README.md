@@ -11,6 +11,7 @@
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-2563EB?style=flat-square)](manifest.json)
 [![BYOK / Local LLM](https://img.shields.io/badge/Model-OpenAI%20%7C%20DeepSeek%20%7C%20Ollama%20%7C%20Magpie-0F172A?style=flat-square)](#内置接口预设与本地模型)
 [![Privacy Policy](https://img.shields.io/badge/Privacy-Local%20First-16A34A?style=flat-square)](PRIVACY_POLICY.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-18181B?style=flat-square)](LICENSE)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-dihjclhoedbokbpoikehejghjkabifhe-4B5563?style=flat-square)](https://chromewebstore.google.com/detail/dihjclhoedbokbpoikehejghjkabifhe)
 
 <p>
@@ -206,3 +207,9 @@ cool-extension/
 - **Any OpenAI-Compatible API & Local LLM**: Built-in presets for **OpenAI**, **DeepSeek**, **SiliconFlow**, **Ollama (local)**, and **Magpie (local)**, with automatic `/models` discovery from your Base URL, custom System Prompt, and configurable timeouts.
 - **Distraction-Free Pixel Reading Pet (v2.1)**: Adopt one pixel companion (Cat, Shiba, Bunny, or Penguin) that grows every **1,000 words** (`Baby → Young → Adult → Veteran`)—quietly peeking only from the top of the translation card by default so it never interrupts reading.
 - **100% Local & Direct**: No account, no tracking, no proxy server. Keys and pet progress live strictly in `chrome.storage.local`. See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
+
+---
+
+## License
+
+本项目基于 [MIT License](LICENSE) 开源发布。
