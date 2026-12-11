@@ -110,3 +110,5 @@ cool-extension/
 
 - `storage`：仅在浏览器本地保存你的 API 配置、使用偏好与像素宠物成长进度。
 - `http://*/*`、`https://*/*`：用于在任意网页划词，并向你自行配置的远程或本地模型接口发起直连请求。
+
+详情请参阅：[隐私权政策 / Privacy Policy](PRIVACY_POLICY.md)
